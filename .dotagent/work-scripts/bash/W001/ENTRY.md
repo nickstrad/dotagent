@@ -17,7 +17,7 @@ Language: Bash; no deviation. Uses jq for JSON parsing, standard commands for fi
 Code: [check-docs.sh](check-docs.sh).
 Run from repository root: `bash .dotagent/work-scripts/bash/W001/check-docs.sh`.
 Alternatively invoke the script with the repository root as its first argument.
-Prerequisites: Bash 4+, git, jq, GNU realpath/readlink/grep, dirname.
+Prerequisites: Bash 4.4+ (mapfile delimiter support), git, jq, GNU realpath/readlink/grep, dirname.
 Inputs: tracked and unignored untracked files, current working tree and staged diff.
 Outputs: pass counts or the first failure on stdout/stderr; exit 0 success, nonzero failure.
 Side effects: none; no network, installation, hooks, or CI integration.
@@ -37,5 +37,6 @@ and git diff whitespace. Not intended for binary trees. Optional folder links ar
 when the folder is absent; a copied checker is not a product deletion-trial substitute.
 
 Extension history:
+
 - 2026-11-29 — Astra / dotagent-v1-code: initial recreation and real-tree validation;
   no prior script identity or prior extension is claimed.

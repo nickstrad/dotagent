@@ -1,7 +1,7 @@
 ---
 id: code-aspect
 kind: run
-status: in-progress
+status: complete
 created: 2026-11-29
 updated: 2026-11-29
 author: Astra / dotagent-v1-code
@@ -22,4 +22,9 @@ this run from previously reported check categories; earlier runs' assessments re
 historical, including the amendment's statement that it retained no script.
 Knowledge assessment: D003, W001 and suggestions contain this pass's durable findings;
 no separate project-knowledge duplicate is needed.
-Validation/review: pending. Public hygiene and publication verification pending.
+Validation: W001 passed on the real tree (40 local inline links, one JSON, one internal
+symlink, whitespace clean), Bash syntax passed, and deliberate failure probes were caught.
+Independent Sonnet review of 0ee1d45: PASS, with only expected metadata closure and
+documented parser-limit notes. Full diff screened for public hygiene; public visibility
+verified 2026-11-29. STATE.md closes review; the coordinator's completion marker records
+the final published SHA. No product deletion trial is claimed.

@@ -13,7 +13,7 @@ Also read [scope amendment](direction/D002-no-sync-v1.md). Read [saved-code dire
 | Suggestion S002 | adopted | [Result interpretation context](suggestions/S002-result-replay-context.md) |
 | Suggestion S003 | proposed | [Minimal failure cases](suggestions/S003-minimal-failure-cases.md) |
 | Suggestion S004 | proposed | [Reuse observations](suggestions/S004-reuse-observations.md) |
-| Run code-aspect | in progress | [Saved-code assessment](runs/code-aspect.md) |
+| Run code-aspect | complete | [Saved-code assessment](runs/code-aspect.md) |
 | Insight I001 | current | [Existing ingredients; untested benefit](insights/I001-existing-patterns.md) |
 | Suggestion S001 | proposed | [Pilot scorecard](suggestions/S001-pilot-scorecard.md) |
 | Research Q001 | open | [Canonical hash encoding](side-quests/Q001-hash-encoding.md) |

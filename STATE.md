@@ -8,11 +8,19 @@ in [PROPOSAL.md](PROPOSAL.md); evidence in [docs/survey.md](docs/survey.md).
 
 ## Status
 
-Saved-code aspect drafted; author validation passed, independent review next.
+Saved-code aspect complete; independent Sonnet review PASS.
 Awaiting Nick’s three remaining decisions in proposal
 §9. No tool implementation is authorized or in progress.
 
 ## Done
+
+- `0ee1d45` — saved-code aspect: proposal §4 lifecycle, §8 handoff proof, aligned
+  founding documents, D003, W001 Bash checker and result, suggestions S002–S004.
+  Independent Sonnet review: PASS. Author and reviewer ran the seed: 40 local inline
+  links, one JSON file, one symlink, whitespace clean; deliberate failures detected.
+  This subsequent checkpoint closes review metadata. No product pilot has run.
+  Public visibility verified on 2026-11-29; final pushed SHA is in the coordinator's
+  completion marker. No tags created.
 
 - `18e28ca` — removed v1 syncing, retained four extension seams, and stated the CLI
   verdict. Independent Sonnet review: PASS, no required repairs. Author checks: 28
@@ -67,8 +75,7 @@ required dependencies into the repository. No new owner decision is introduced.
 
 ## In progress
 
-Saved-code amendment: independent review, then publication. Seed passed real-tree checks
-and failure probes; result retained with W001.
+None. Saved-code review is complete; no worker remains or needs relaunching.
 No product trial has run. No product implementation is authorized.
 
 ## Next steps
@@ -96,8 +103,6 @@ Publication is complete. Implementation is gated on Nick’s approval.
 
 Checkout: `nickstrad/dotagent`, branch `main`. Read this file, compare `git status` and
 `git log`, then read the proposal and optional context index. Git wins if state disagrees.
-During this amendment, builder branch is saved-work-code in an isolated temporary
-worktree; no detached builder exists. Resume review/publication from that branch if stopped.
 Compare local HEAD with remote main before any new work. Do not relaunch a
 builder: no implementation phase has been approved. Founding run evidence and the final
 done marker are maintained by its coordinator outside this public tree.

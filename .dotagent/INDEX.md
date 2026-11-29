@@ -1,0 +1,25 @@
+# DotAgent context index
+
+Provisional format used by this proposal; not a released schema. Updated 2026-11-29.
+Read root STATE.md first. Required here: [founding direction](direction/D001-founding.md).
+Then route to [proposal](../PROPOSAL.md) and [evidence survey](../docs/survey.md).
+
+| Kind / ID | Status | Entry |
+|---|---|---|
+| Direction D001 | active | [Founding scope; no implementation](direction/D001-founding.md) |
+| Insight I001 | current | [Existing ingredients; untested benefit](insights/I001-existing-patterns.md) |
+| Suggestion S001 | proposed | [Pilot scorecard](suggestions/S001-pilot-scorecard.md) |
+| Research Q001 | open | [Canonical hash encoding](side-quests/Q001-hash-encoding.md) |
+| Research Q002 | open | [Harness entry points](side-quests/Q002-harness-entrypoints.md) |
+| Research Q003 | open | [Selective-sync conflicts](side-quests/Q003-sync-conflicts.md) |
+| Research Q004 | open | [Stale pointers](side-quests/Q004-stale-pointers.md) |
+| Owner O001 | open | [Baby-v1 scope](owner-decisions/O001-scope.md) |
+| Owner O002 | open | [Folder convention](owner-decisions/O002-folder.md) |
+| Owner O003 | open | [Central home and authority](owner-decisions/O003-central-home.md) |
+| Owner O004 | open | [Pilot boundary](owner-decisions/O004-pilot.md) |
+| Run founding | in progress | [Founding assessment](runs/founding.md) |
+
+No side quests have been dispatched by this run. Suggested future seats do not override
+its Astra/Sol-only scope. No stale findings known at founding; recheck I001 when its cited
+source patterns change. Lead reconciles this index when entries land. New research answers
+must update the linked waiting work, not merely close a row here.

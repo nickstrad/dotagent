@@ -8,11 +8,12 @@ in [PROPOSAL.md](PROPOSAL.md); evidence in [docs/survey.md](docs/survey.md).
 
 ## Status
 
-Founding documents drafted; validation and publication in progress. Tool implementation
+Founding documents committed locally; independent Sol review and publication pending. Tool implementation
 is not authorized. The four decisions in proposal §9 await Nick.
 
 ## Done
 
+- `4a20e85` — proposal, source survey and illustrative manifests.
 - `afbf77f` — public-facing foundation, MIT license, root rules and state.
 
 - Reused earlier Sol projects/templates reading records and checked source evidence.

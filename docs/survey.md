@@ -13,6 +13,10 @@ were stopped before writing final reports. Their completed tool-output records s
 This run reused that reading evidence rather than dispatching the surveys again. It does
 not represent either run as a completed report or independent approval of this proposal.
 Astra selected the evidence, checked source files, and wrote all final documents.
+A third fresh Sol run independently reviewed the founding documents at `f0cb056`,
+returning NITS with no blocking findings; the state-checkpoint nit was closed. That run
+read the proposal, survey, examples, rules, and context entries, not the source repos
+again. It independently checked links, JSON, symlink, and whitespace.
 
 - **Sol projects** read mansio state, AGENTS/CLAUDE, SKIM, item briefs, coordination and
   event format, knowledge rules/index, observability/testing and architecture notes;

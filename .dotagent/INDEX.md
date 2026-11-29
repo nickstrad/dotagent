@@ -17,7 +17,7 @@ Then route to [proposal](../PROPOSAL.md) and [evidence survey](../docs/survey.md
 | Owner O002 | open | [Folder convention](owner-decisions/O002-folder.md) |
 | Owner O003 | open | [Central home and authority](owner-decisions/O003-central-home.md) |
 | Owner O004 | open | [Pilot boundary](owner-decisions/O004-pilot.md) |
-| Run founding | in progress | [Founding assessment](runs/founding.md) |
+| Run founding | complete | [Founding assessment](runs/founding.md) |
 
 No side quests have been dispatched by this run. Suggested future seats do not override
 its Astra/Sol-only scope. No stale findings known at founding; recheck I001 when its cited

@@ -8,11 +8,12 @@ in [PROPOSAL.md](PROPOSAL.md); evidence in [docs/survey.md](docs/survey.md).
 
 ## Status
 
-Founding documents committed locally; independent Sol review and publication pending. Tool implementation
+Founding proposal complete locally; Sol review has no blocking findings; publication pending. Tool implementation
 is not authorized. The four decisions in proposal §9 await Nick.
 
 ## Done
 
+- `f0cb056` — founding context, four research items and four owner-decision entries.
 - `4a20e85` — proposal, source survey and illustrative manifests.
 - `afbf77f` — public-facing foundation, MIT license, root rules and state.
 
@@ -22,15 +23,20 @@ is not authorized. The four decisions in proposal §9 await Nick.
 - Added provisional self-context and example manifests; they are illustrations, not a
   released format. No source repository was changed or migrated.
 
+- Sol reviewed `f0cb056`: NITS, no blockers; **NITS CLOSED** by adding its context
+  checkpoint above. JSON parsing, 27 relative links, symlink and whitespace checks passed.
+  Full founding diff screened for prohibited public details. Product pilot tests remain
+  unexecuted by design. No tags created.
+
 ## In progress
 
-Astra is validating and publishing the founding documents on `main`. No tool build is
-running. This founding run uses Astra with Sol help only, by explicit owner instruction;
+Astra is publishing the reviewed founding documents on `main`. No tool build or survey
+worker is running. This founding run uses Astra with Sol help only, by explicit owner instruction;
 that overrides the usual different-company review seat for this run, not other work.
 
 ## Next steps
 
-1. Finish document checks, inspect the public diff, commit in logical pieces, and push.
+1. Push the reviewed founding documents and verify public visibility and anonymous README access.
 2. Nick answers proposal §9; record each answer once in `.dotagent/direction/`.
 3. After approval, prepare the first fresh pilot chunk. Research queue is ready; no
    side-quest dispatch or implementation is implied by this proposal's publication.

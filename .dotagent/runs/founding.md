@@ -1,7 +1,7 @@
 ---
 id: founding
 kind: run
-status: in-progress
+status: complete
 created: 2026-11-29
 updated: 2026-11-29
 author: Astra / dotagent-v1-founding
@@ -24,5 +24,10 @@ private brief are copied into this public receipt. Example manifests remain illu
 
 Output: proposal, survey, repository rules, example manifests, four owner decisions,
 four research items, one suggestion, one durable insight, and this write-back.
-Validation: pending final document checks and publication.
+Validation: JSON illustrations parsed; 27 local links resolved; symlink and whitespace
+checks passed; complete founding diff screened for public hygiene. Sol review of f0cb056
+returned NITS with no blockers; its state-checkpoint nit is closed. No product/pilot tests
+were run. Source implementation commits: afbf77f, 4a20e85, f0cb056; later metadata commits
+are in git history. Publication evidence will be recorded in root STATE.md and the
+coordinator's done marker.
 Next: record approved direction after Nick decides; do not launch a builder now.

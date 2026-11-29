@@ -1,0 +1,66 @@
+{
+  "illustration_only": true,
+  "format": "dotagent-context-draft-1",
+  "project": "example-project",
+  "entrypoints": [
+    "STATE.md",
+    "AGENTS.md",
+    ".dotagent/INDEX.md"
+  ],
+  "code_commit": "<full-project-commit>",
+  "layers": [
+    {
+      "id": "governance",
+      "policy_ref": "<host-approved-policy-id>",
+      "authority": "external; cannot be widened here"
+    },
+    {
+      "id": "shared",
+      "items": [
+        {
+          "id": "testing-basics",
+          "path": ".dotagent/shared/testing-basics/README.md",
+          "sha256": "<64-hex-digest>"
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "items": [
+        {
+          "id": "direction-001",
+          "path": ".dotagent/direction/001.md",
+          "sha256": "<64-hex-digest>"
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "items": []
+    },
+    {
+      "id": "task",
+      "brief": "<repo-relative-brief-path>",
+      "sha256": "<64-hex-digest>"
+    }
+  ],
+  "permissions": {
+    "approved_envelope_ref": "<externally-approved-envelope>",
+    "may_widen": false,
+    "tool_definitions_are_inert": true
+  },
+  "receipt": {
+    "input_commit": "<context-commit-before-receipt>",
+    "mandatory_read_ids": [
+      "testing-basics",
+      "direction-001"
+    ],
+    "optional_unread_pointers": [],
+    "harness": "<name-and-version>",
+    "excludes": [
+      "receipt itself",
+      "run outputs"
+    ],
+    "drift_action": "stop affected run; review and re-pin"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "illustration_only": true,
+  "format": "dotagent-sync-draft-1",
+  "source": {
+    "url": "https://github.com/nickstrad/dotagent",
+    "catalog_path": "library/index.json",
+    "last_checked": "<UTC-time>",
+    "observed_revision": "<full-source-commit>"
+  },
+  "items": [
+    {
+      "id": "testing-basics",
+      "source_path": "library/testing-basics/",
+      "source_commit": "<full-source-commit>",
+      "base_source_commit": "<previous-full-source-commit>",
+      "upstream_sha256": "<64-hex-digest>",
+      "accepted_local_sha256": "<64-hex-digest>",
+      "local_path": ".dotagent/shared/testing-basics/",
+      "divergence": {
+        "status": "modified",
+        "reason": "project-specific exception; preserve during next proposal"
+      },
+      "last_synced": "<UTC-time>",
+      "adoption_ref": "direction/<adoption-id>.md",
+      "origin": {
+        "source_item": "<originating-item-id>",
+        "public_source_commit": "<public-commit-or-null>",
+        "private_provenance": "not copied into public context"
+      },
+      "license": "MIT"
+    }
+  ],
+  "automatic_apply": false,
+  "offline": "use accepted vendored copies"
+}

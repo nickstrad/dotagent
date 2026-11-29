@@ -13,6 +13,8 @@ is not authorized. The four decisions in proposal §9 await Nick.
 
 ## Done
 
+- `afbf77f` — public-facing foundation, MIT license, root rules and state.
+
 - Reused earlier Sol projects/templates reading records and checked source evidence.
 - Reconciled the four amendments into a folder, write-back, research, and sync design.
 - Confirmed the existing empty `nickstrad/dotagent` remote is public; reused its checkout.

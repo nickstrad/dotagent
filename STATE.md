@@ -8,10 +8,14 @@ in [PROPOSAL.md](PROPOSAL.md); evidence in [docs/survey.md](docs/survey.md).
 
 ## Status
 
-Founding proposal complete locally; Sol review has no blocking findings; publication pending. Tool implementation
-is not authorized. The four decisions in proposal §9 await Nick.
+Founding proposal published publicly on main; awaiting Nick’s four decisions in proposal
+§9. No tool implementation is authorized or in progress.
 
 ## Done
+
+- `ace4d07` — reviewed founding documents pushed to public main. GitHub visibility
+  confirmed PUBLIC; anonymous repository API and raw README returned HTTP 200 on
+  2026-11-29. This final state update is a subsequent metadata-only checkpoint.
 
 - `f0cb056` — founding context, four research items and four owner-decision entries.
 - `4a20e85` — proposal, source survey and illustrative manifests.
@@ -30,16 +34,16 @@ is not authorized. The four decisions in proposal §9 await Nick.
 
 ## In progress
 
-Astra is publishing the reviewed founding documents on `main`. No tool build or survey
-worker is running. This founding run uses Astra with Sol help only, by explicit owner instruction;
-that overrides the usual different-company review seat for this run, not other work.
+None. No background worker remains and there is nothing to relaunch. The founding run
+used Astra with Sol help only, by explicit owner instruction; this scoped reviewer-seat
+exception does not change the protocol for subsequent builds or other projects.
 
 ## Next steps
 
-1. Push the reviewed founding documents and verify public visibility and anonymous README access.
-2. Nick answers proposal §9; record each answer once in `.dotagent/direction/`.
-3. After approval, prepare the first fresh pilot chunk. Research queue is ready; no
-   side-quest dispatch or implementation is implied by this proposal's publication.
+1. Nick answers proposal §9; record each answer once in `.dotagent/direction/`.
+2. The lead closes the corresponding owner-decision entries and updates the index.
+3. After approval, prepare the first fresh pilot chunk. Four research items are ready;
+   neither research dispatch nor implementation is implied by publication.
 
 ## Owner decisions and blockers
 
@@ -52,12 +56,12 @@ Owner: Nick. Defaults are recommendations, not assumed approvals.
 4. Choose pilot/rollout boundary? Recommended: disposable skeleton-derived checkout first.
 
 Researchable unknowns live in `.dotagent/side-quests/`, not on this decision list.
-No technical blocker to publishing the proposal is known.
+Publication is complete. Implementation is gated on Nick’s approval.
 
 ## Resume
 
 Checkout: `nickstrad/dotagent`, branch `main`. Read this file, compare `git status` and
 `git log`, then read the proposal and optional context index. Git wins if state disagrees.
-Before repeating publication, compare local HEAD with remote main. Do not relaunch a
+Compare local HEAD with remote main before any new work. Do not relaunch a
 builder: no implementation phase has been approved. Founding run evidence and the final
 done marker are maintained by its coordinator outside this public tree.

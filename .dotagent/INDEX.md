@@ -18,7 +18,7 @@ Also read [scope amendment](direction/D002-no-sync-v1.md). Then route to [propos
 | Owner O002 | open | [Folder convention](owner-decisions/O002-folder.md) |
 | Owner O003 | superseded | [Central home and authority](owner-decisions/O003-central-home.md) |
 | Owner O004 | open | [Pilot boundary](owner-decisions/O004-pilot.md) |
-| Run amendment | review-pending | [Amendment assessment](runs/amendment.md) |
+| Run amendment | complete | [Amendment assessment](runs/amendment.md) |
 | Run founding | complete | [Founding assessment](runs/founding.md) |
 
 No side quests have been dispatched by this run. Suggested future seats do not override

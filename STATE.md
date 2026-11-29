@@ -8,10 +8,17 @@ in [PROPOSAL.md](PROPOSAL.md); evidence in [docs/survey.md](docs/survey.md).
 
 ## Status
 
-Founding proposal published publicly on main; awaiting Nick’s three remaining decisions in proposal
+Amended proposal complete; awaiting Nick’s three remaining decisions in proposal
 §9. No tool implementation is authorized or in progress.
 
 ## Done
+
+- `18e28ca` — removed v1 syncing, retained four extension seams, and stated the CLI
+  verdict. Independent Sonnet review: PASS, no required repairs. Author checks: 28
+  local Markdown links, JSON parsing, symlink, and whitespace checks passed; full diff
+  screened for public hygiene. Repository visibility verified PUBLIC on 2026-11-29.
+  This final metadata checkpoint records review closure; publication verification and
+  its exact head SHA are in the amendment coordinator's completion marker.
 
 - `ace4d07` — reviewed founding documents pushed to public main. GitHub visibility
   confirmed PUBLIC; anonymous repository API and raw README returned HTTP 200 on
@@ -47,7 +54,7 @@ This is a technical recommendation, not another owner question.
 
 ## In progress
 
-Documentation amendment prepared in an isolated worktree; review and publication pending.
+None. Amendment review is complete; no worker remains and nothing needs relaunching.
 No implementation or research dispatch is authorized. No product trial has run.
 
 ## Next steps

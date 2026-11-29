@@ -1,6 +1,7 @@
 # DotAgent v1 proposal
 
-Prepared 2026-11-29 from Nick's directive; amended for his 2026-11-28 20:22–20:23 CT rulings.
+Prepared 2026-11-29 from Nick's directive; amended for his 2026-11-28 20:22–20:23 CT
+rulings and 2026-11-29 00:12 CT saved-work-code direction.
 **Recommendation, pending approval:** make `.dotagent/` the living, agent-maintained
 context folder of a project. Start with a file convention and a manual workflow that
 works in any harness. Prove handoff and curation before building a dedicated CLI. Syncing is outside v1.
@@ -24,8 +25,9 @@ The folder holds generalized working principles and their project-specific insta
 coding conventions, testing strategy, scaffold rationale, brief and review conventions,
 state discipline, skill selection, knowledge capture, script indexes, direction, and
 findings. It is the single entry point and write-back home for agent-only context, not a
-second copy of the repository. Existing plans, published documentation, and executable
-checks are linked by relative path. Any text required to use, maintain, or verify the
+second copy of the repository. Existing plans, published documentation, and product-required
+executable checks are linked by relative path. Optional run-produced helpers may live in the folder (§4).
+Any text required to use, maintain, or verify the
 product remains available outside the folder.
 
 A prototype that renders a huge prompt would miss the point. The first success is that a
@@ -48,7 +50,7 @@ These are observed patterns; the proposed organization in the right column is ne
 | Skills and scaffolds | Personal-config `skills/`, `agents/`; skeleton `templates/` | Selected copies with provenance, licenses, hashes, and usage boundaries; no implicit installation |
 | Tool and MCP definitions | Harness configuration and role descriptions; no common project receipt observed | Descriptive inventory and permission-envelope reference, never secrets or an enforcement claim |
 | Brief and review evidence | Mansio item briefs; object-store `agent_work/`; gateway chunk notes and gates | Standard brief fields, exact reviewed commit, retained evidence pointers; no copied log dumps |
-| Useful scripts and attacks | Mansio `work-scripts/`; other projects `agent_work/INDEX.md`, adversarial directories | Index and lessons in context; permanent scripts remain independently runnable outside |
+| Useful scripts and attacks | Mansio `work-scripts/`; other projects `agent_work/INDEX.md`, adversarial directories | Save optional run helpers and results in context; graduate required scripts into the repository |
 | Unresolved questions | Mansio Haiku experiment board; other projects plan/state questions | Research queue separate from owner decisions; sourced answers flow back into the reading index |
 
 The repeated manual work is selecting the correct documents, reconciling old instructions,
@@ -81,6 +83,7 @@ Proposed paths, all relative to a repository root:
 | `.dotagent/side-quests/<id>.md` | Research questions, claims, evidence criteria, sourced answers |
 | `.dotagent/owner-decisions/<id>.md` | Scope, taste, money, protocol, or acceptance choices for the owner |
 | `.dotagent/runs/<run-id>.md` | Task, context pins, permission reference, result, follow-ups, receipt amendments |
+| `.dotagent/work-scripts/INDEX.md` | Task lookup for saved run code; per-language directories contain stable-ID items and small results |
 | `.dotagent/archive/` | Superseded context removed from the active reading set, still discoverable |
 
 Use one file per entry, with a stable ID. Each begins with `id`, `kind`, `status`,
@@ -165,7 +168,9 @@ never advertise exact execution replay from a context hash.
 ## 4. Agents maintain; Twin checks in
 
 Every run ends by updating state and recording applicable follow-up questions, suggestions,
-and insights. The agent receiving direction records it once, with origin and scope, then
+and insights. Explicitly ask: **what code did this run write that a future run would want?**
+Save useful run code under the lifecycle below, or record why none qualifies. The agent
+receiving direction records it once, with origin and scope, then
 links it in the index. A second platform's agent reads the same files. Nick should not
 need to copy it into each next brief.
 
@@ -183,6 +188,85 @@ and state updates during landing; an index is a view, not a lock. An entry is no
 until its reviewed commit lands. Claims name an agent, branch, and deadline, and stale
 claims are reclaimed only after checking the run's exit/liveness record. No queue entry
 should be lost because two agents edited the same row.
+
+### Saved work code: an asset, not exhaust
+
+Nick's 2026-11-29 00:12 CT direction adds code written **to do the work**: scripts,
+harnesses, one-off tests, profiling scripts **and their results**, generators, data
+shapers, and checkers. Code that **is** the product stays in the product tree. The
+survey's `work-scripts/` pattern groups scripts by language and requires reading its
+`INDEX.md` before writing and updating it after adding; `agent_work/` indexes connect
+probes, outcomes, and promoted scripts. DotAgent generalizes both into an optional,
+provenance-bearing library with an explicit salvage, extension, and graduation lifecycle.
+This changes the founding proposal's blanket placement of reusable scripts outside the
+folder; it does not move any existing project's files.
+
+**Location verdict: folder first, graduation when required.** Use
+`.dotagent/work-scripts/<language>/<stable-id>/` with `ENTRY.md`, code, and small results.
+A repo-level library alone would lose the proposed common entry point for agent assets;
+putting all helpers permanently in the folder would violate removability as dependencies
+grow. This split makes dependency, not usefulness or age, the boundary. Before a build,
+ordinary test suite, CI, package, or product starts depending on an item, move its code,
+required fixtures and results to `tools/`, `test/`, `scripts/`, or the project's chosen
+home. Update every consumer and verify normal commands with the folder absent. Keep
+the stable-ID entry as `graduated`, pointing to the new location and graduation commit;
+do not leave a second executable copy or a reverse dependency. Optional author-invoked
+checks can remain here; no hook, product gate, or automatic execution is implied.
+
+**Plain itemization.** The root index routes to the dedicated work-scripts index; it does
+not duplicate every row. The dedicated Markdown table lists ID, name/purpose, kind,
+language, status, entry path, and results pointer. Read/search it by purpose, inputs and
+outputs before creating a helper. Each `ENTRY.md` uses the common ID, author/seat and
+distinct run, created/updated dates, origin, scope and sources header. Its `kind` is
+script / harness / one-off test / profiler / checker / other (generators and data shapers
+may use other with a description). Add name, one-line purpose, language, exact run
+command and working directory, prerequisites, inputs, outputs, side effects, status,
+producing run or commit, related item IDs, and results location (or explicitly none).
+Record language deviations in one line. Keep extension history as dated lines naming
+who changed what and the producing run/commit; git carries the full diff.
+
+**Save-by-default salvage.** Useful means it ran successfully against real work, is
+likely to recur (including a future verification of today's result), and costs less to
+retain with a short entry than to reconstruct. Preserve qualifying helpers before
+scratch cleanup. Start at `one-off` for a narrow successful probe; mark `keeper` when
+intended for reuse and `extended` after a recorded substantive extension. Failed or
+incomplete probes may be retained as evidence with explicit limitations, never described
+as working keepers. Do not save boilerplate, secrets, private input dumps, or every
+throwaway command merely to meet a quota.
+
+**Extend before rewriting.** Inspect likely matches and their limits, then extend the
+existing item and record who/when/what, validation and new results. A distinct contract
+or incompatible experiment can justify a new related ID with a reason. At landing,
+compare purposes, input/output contracts and code; hashes expose exact duplicates but
+semantic overlap needs review. Merge useful differences into a canonical item, retain
+credit and results links, and deprecate the duplicate with a replacement ID. Never
+silently fork or rewrite old evidence to make it look like a new run's result.
+
+**Results that can be interpreted later.** Keep reviewed, public-safe text results beside
+the item when each file is at most 100 KiB and the item's retained results total at most
+1 MiB. These are conservative v1 defaults, not a tooling requirement. For larger, binary,
+sensitive, or repetitive raw outputs, commit only a summary plus a permitted locator,
+SHA-256, byte size, generation command, code revision, input identity, date, and relevant
+runtime/tool versions. A local ignored output directory or existing approved artifact
+store can hold the raw bytes; v1 provisions no storage service. Mark unavailable or expired
+outputs honestly; never invent a durable URL or expose a private machine path. Keep a
+sanitized summary even when the raw output cannot be shared. A profile result needs
+workload/measurement conditions and limitations; a number without these is not a baseline.
+Never overwrite a prior result as if its evidence applied to changed code.
+
+**Anti-rot.** Update last-used and last-verified dates and the tested revision on real use.
+At the existing periodic check-in, surface unused items (default review after 90 days),
+failed reruns, changed dependencies, missing results, and superseded contracts. Age is a
+review prompt, not proof of failure. Reverify, extend, graduate, or mark `deprecated` with
+reason/date and a replacement when one exists. Keep a discoverable tombstone and evidence
+links; remove bulky code only through an explicit reviewed cleanup with its last commit
+recorded. Never silently delete an item or erase failed results.
+
+**Language direction.** [D003](.dotagent/direction/D003-saved-work-code.md) records Nick's
+words: lean toward “bash for bashy stuff” (process wrangling, pipes, file shuffling, glue),
+and the project's own language otherwise: Go harnesses for Go, TypeScript for TypeScript.
+A justified deviation is fine; name it in the entry. This documentation-only repository's
+seed is Bash orchestration using existing parsers, not a new DotAgent tool.
 
 ### Research side quests
 
@@ -213,7 +297,8 @@ A research answer still needs adoption before it becomes direction.
 Twin or another reviewer reads `INDEX.md`, then git log/diff for `.dotagent/` and `STATE.md`
 since the last checked commit. The digest reports: new direction and its scope; insights
 added or invalidated; side quests answered and still waiting; owner decisions with IDs;
-suggestions worth adopting; stale entries; and the next check's base commit. Stable IDs,
+suggestions worth adopting; saved-code additions/extensions/graduations and unused, broken,
+superseded items or unavailable results; stale entries; and the next check's base commit. Stable IDs,
 kind/status fields, dates, provenance, and one index keep this inexpensive. Cross-project
 check-in cursors stay with the reviewer, outside public repos when they identify private
 projects. No scheduling service is required or enabled by this proposal. Nick directs
@@ -351,7 +436,11 @@ the folder. A distributed simulator is unnecessary for this local file conventio
 |---|---|---|
 | 0 — Freeze the protocol | Exact entry fields, canonical digest recipe, authority matrix, small examples outside the optional folder | Two readers independently classify a direction/suggestion/insight; examples have valid links and real computed fixture hashes; ambiguous authority refuses adoption; malformed IDs and paths rejected by the documented checklist |
 | 1 — Seed one disposable pilot | Public-safe local items for coding, proportional tests, state/brief/review, knowledge/skills, and script retention; separate generalized and project-local layers in one approved pilot | Every item has an ID and provenance; selected receipt inputs have computed digests; fresh clone reads offline; no globals installed; baseline and deletion trial both pass; a planted build dependency on the folder is caught by the trial |
-| 2 — Two fresh runs and check-in | Agent A records direction, insight, suggestion, and research item; another harness's agent B resumes from files; reviewer produces a diff digest | B identifies scope, current decision, tests, and next step without a private brief relay; research answer cites settling evidence and reaches a waiting run; advisory text never becomes binding without adoption; stale findings visibly flagged; every run writes back or records none |
+| 2 — Two fresh runs and check-in | Agent A records direction, insight, suggestion, and research item; another harness's agent B resumes from files; reviewer produces a diff digest | B identifies scope, current decision, tests, and next step without a private brief relay; research answer cites settling evidence and reaches a waiting run; advisory text never becomes binding without adoption; stale findings visibly flagged; every run writes back or records none; A saves a useful script and its result, B finds it through the index and extends the same ID with dated attribution and fresh evidence |
+
+The saved-code proof also exercises graduation: if the pilot makes that helper a normal
+check dependency, move it out first, retain its provenance pointer, and repeat the deletion
+trial. No extra pilot chunk or new owner decision is needed.
 
 Each chunk has a fresh builder/worktree and independent review under the eventual approved
 seat plan; one repair round, then arbitration outside the pair. State, evidence, script

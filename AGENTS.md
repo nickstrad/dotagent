@@ -27,8 +27,13 @@ specifically Astra-led with Sol help, main-branch commits, and no other seats; t
 exception does not change any other project's protocol. Research side quests after this
 run default to Haiku-class seats, with Luna only when Claude is usage-limited.
 
-Keep product tests, permanent adversarial harnesses, and reusable scripts outside
-`.dotagent/`; context entries point to them. Never delete evidence just because a claim
+Keep product-required tests and harnesses outside `.dotagent/`. Save useful optional
+run helpers and their results in `.dotagent/work-scripts/`; read its index before writing,
+extend existing items before duplicating, and itemize additions and extensions. Use Bash
+for shell glue and the project language otherwise, recording justified deviations.
+Graduate code and required fixtures before build/tests/CI depend on them; retain the
+provenance pointer and verify the repository still works without the folder. Never delete
+evidence just because a claim
 failed. Project knowledge stays in git; environment knowledge uses the host's knowledge
 service when available. No environment knowledge service is a prerequisite for using
 this repository.

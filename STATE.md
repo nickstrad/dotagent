@@ -8,7 +8,8 @@ in [PROPOSAL.md](PROPOSAL.md); evidence in [docs/survey.md](docs/survey.md).
 
 ## Status
 
-Amended proposal complete; awaiting Nick’s three remaining decisions in proposal
+Saved-code aspect drafted; author validation passed, independent review next.
+Awaiting Nick’s three remaining decisions in proposal
 §9. No tool implementation is authorized or in progress.
 
 ## Done
@@ -52,10 +53,23 @@ Astra's verdict (§8): no dedicated CLI in v1; use existing deterministic tools 
 and acceptance evidence, with a local validator/receipt assembler as a named later step.
 This is a technical recommendation, not another owner question.
 
+## Saved-code decision — 2026-11-29
+
+Nick, 2026-11-29 00:12 CT: “I want useful code being developed per runs doing work to be
+saved and itemized and extended used over time. Scripts, harnesses, one off tests,
+profile scripts and results, etc. I'd like to lean towards bash for bashy stuff and
+the language of the project as the default behavior. Have astral add that aspect and
+see if thinks of anything else helpful based on that”
+
+Recorded in D003. Proposal §4 now saves optional run code in the folder, itemizes it,
+extends before rewriting, retains interpretable results, reviews rot, and graduates
+required dependencies into the repository. No new owner decision is introduced.
+
 ## In progress
 
-None. Amendment review is complete; no worker remains and nothing needs relaunching.
-No implementation or research dispatch is authorized. No product trial has run.
+Saved-code amendment: independent review, then publication. Seed passed real-tree checks
+and failure probes; result retained with W001.
+No product trial has run. No product implementation is authorized.
 
 ## Next steps
 
@@ -63,6 +77,9 @@ No implementation or research dispatch is authorized. No product trial has run.
 2. The lead closes the corresponding owner-decision entries and updates the index.
 3. After approval, prepare the first fresh pilot chunk. Three research items remain open; Q003 is withdrawn;
    neither research dispatch nor implementation is implied by publication.
+4. In the approved two-run pilot, A saves a useful helper plus results; B finds and
+   extends the same ID, records attribution and fresh evidence. If it becomes a normal
+   check dependency, graduate it and repeat deletion acceptance.
 
 ## Owner decisions and blockers
 
@@ -79,6 +96,8 @@ Publication is complete. Implementation is gated on Nick’s approval.
 
 Checkout: `nickstrad/dotagent`, branch `main`. Read this file, compare `git status` and
 `git log`, then read the proposal and optional context index. Git wins if state disagrees.
+During this amendment, builder branch is saved-work-code in an isolated temporary
+worktree; no detached builder exists. Resume review/publication from that branch if stopped.
 Compare local HEAD with remote main before any new work. Do not relaunch a
 builder: no implementation phase has been approved. Founding run evidence and the final
 done marker are maintained by its coordinator outside this public tree.

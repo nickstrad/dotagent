@@ -79,8 +79,9 @@ new orchestration engine.
 rediscovered. `SKIM.md` supplies a guided code tour with source pointers. `docs/adr/` keeps
 architectural choices; `docs/architecture/` and the architecture maintenance rules connect
 diagrams to landed changes. These are distinct retrieval surfaces, not interchangeable
-memory files. Public code tours, diagrams, ADRs, and runnable scripts should remain
-outside an optional agent folder.
+memory files. Public code tours, diagrams, ADRs, and product-required scripts remain outside an
+optional agent folder. The saved-code amendment now places optional run helpers inside
+the folder until graduation; that is a new design choice, not a surveyed migration.
 
 `docs/observability.md` and `docs/adr/0004-eventlog-duckdb-in-reader-only.md` separate
 observation and analysis concerns. `docs/testing.md` supplies project-specific checks.

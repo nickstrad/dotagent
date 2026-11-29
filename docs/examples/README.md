@@ -1,17 +1,20 @@
 # Design illustrations
 
 [context.json](context.json) illustrates selected layers and a receipt.
-[sync.json](sync.json) illustrates source pins, local hashes, and divergence.
 
-Both parse as JSON, but placeholder hashes and commits deliberately make them unsuitable
-for operational use. Paths describe a fictional consumer repository and a future library;
-they need not exist here. No resolver or sync command is implemented. The pilot must
-freeze the canonical hash encoding and replace placeholders with measured fixture values.
+It parses as JSON, but placeholder hashes and commits make it unsuitable for operational
+use. Paths describe a fictional consumer repository; they need not exist here. No resolver
+is implemented. The pilot must freeze canonical hash encoding and use measured fixture
+values. Optional `central_source_ref` and `central_source_version` are reserved in every
+manifest format, unused in v1; null values illustrate that reservation without defining
+a sync schema. Per-entry version/hash fields are optional; selected receipt inputs are hashed.
 
 Common Markdown entry header (field values below are explanatory placeholders):
 
 ```yaml
 id: unique-stable-id
+version: optional version
+sha256: optional content hash
 kind: insight
 status: needs-recheck
 created: UTC timestamp

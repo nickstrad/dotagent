@@ -1,9 +1,9 @@
 # DotAgent v1 proposal
 
-Prepared 2026-11-29 from Nick's directive and four amendments of 2026-11-28.
+Prepared 2026-11-29 from Nick's directive; amended for his 2026-11-28 20:22–20:23 CT rulings.
 **Recommendation, pending approval:** make `.dotagent/` the living, agent-maintained
 context folder of a project. Start with a file convention and a manual workflow that
-works in any harness. Prove handoff, curation, and selective sync before building a CLI.
+works in any harness. Prove handoff and curation before building a dedicated CLI. Syncing is outside v1.
 
 ## 1. The boundary that defines v1
 
@@ -41,7 +41,7 @@ These are observed patterns; the proposed organization in the right column is ne
 |---|---|---|
 | Goal and approved scope | Root `STATE.md`, `PLAN.md`, `docs/project-source.md`; walfleet `OUTLINE.md` | Root documents remain authoritative; index points to relevant sections and approved revision |
 | Current work and restart | `STATE.md`, chunk notes, orchestration run records | Root state stays short; per-run receipt and follow-ups go in the folder; operational logs remain outside public context |
-| Coding and dependency standards | Skeleton `docs/conventions.md`, `AGENTS.md`, ADR template; project plan rules | Generalized principles vendored by item; project exceptions explicit and attributed |
+| Coding and dependency standards | Skeleton `docs/conventions.md`, `AGENTS.md`, ADR template; project plan rules | Generalized principles maintained locally by item; project exceptions explicit and attributed |
 | Test approach | Object-store `PLAN.md` §2; gateway plan, gate canaries; skeleton testing toolkit | Principle plus project test-map pointers; executable tests and their fixtures remain outside |
 | Decisions and supersession | Mansio `docs/adr/`; object-store plan rulings; gateway state and influence resolutions | Binding direction has scope, authority, effective date, and supersedes links; ADRs stay where readers expect |
 | Knowledge | Mansio `docs/knowledge/`; object-store project docs indexed by vendored `kb`; gateway knowledge notes | Agent-only findings can migrate; public explanations stay; host knowledge remains external |
@@ -64,7 +64,7 @@ are already one consistent configuration.
 A **context item** is one addressable document, skill directory, or pointer record. A
 **pack** is an explicitly selected set of those items at immutable versions. A **session
 receipt** records what a particular run selected and read. The folder is useful without
-any manifest; manifests add reproducibility and sync bookkeeping for teams that need it.
+any manifest; an optional context manifest adds reproducibility for teams that need it.
 
 Proposed paths, all relative to a repository root:
 
@@ -74,8 +74,7 @@ Proposed paths, all relative to a repository root:
 | `AGENTS.md` and `CLAUDE.md` symlink | Minimal repository contract and optional folder entry point; works when folder absent |
 | `.dotagent/INDEX.md` | Read first after state; active direction, task routes, new findings, queues, stale entries |
 | `.dotagent/context.json` | Optional selected items, ordered layers, and external-root pointers |
-| `.dotagent/sync.json` | Sources, immutable pins, upstream and local hashes, divergence, last sync/check |
-| `.dotagent/shared/<item>/` | Vendored, reviewed generalized principles or skills; no global symlinks |
+| `.dotagent/shared/<item>/` | Locally maintained generalized principles or skills, separate from project-local entries; no global symlinks |
 | `.dotagent/direction/<id>.md` | Recorded owner direction or lead adoption, binding within stated authority |
 | `.dotagent/insights/<id>.md` | Evidence-backed findings, with confidence and last verification |
 | `.dotagent/suggestions/<id>.md` | Advisory improvements with costs, expected benefit, and adoption status |
@@ -97,6 +96,22 @@ it. A suggestion proposes action but does not authorize it. An insight supplies 
 and is neither binding nor a request to act. Research answers may support adoption, but
 they cannot change a policy merely by being filed. A run with nothing durable to add
 records that assessment; agents must not invent insights to satisfy a write-back quota.
+
+### Extension seams retained from day one
+
+1. Every folder item and entry carries a stable ID and provenance: author/seat, date,
+   and source. A directory item carries these in its entry document; optional version
+   and hash fields can be added without changing its identity. Session receipts still
+   hash selected inputs as described below; per-entry hashes are optional.
+2. `.dotagent/shared/` holds generalized principles; direction, insights, suggestions,
+   and the other project-local areas hold local context. A future library can map onto
+   the generalized layer without relocating project decisions. V1 maintains both locally.
+3. Any manifest format reserves optional `central_source_ref` and `central_source_version`
+   fields. They are omitted or null and unused in v1: no lookup, check, or source binding.
+4. Entries remain plain, diffable, tool-independent files. A future tool can copy them
+   mechanically while preserving IDs and provenance; no harness owns their encoding.
+
+These are extension points, not a sync manifest or a promise to implement syncing.
 
 ### Reading and composition
 
@@ -204,95 +219,69 @@ check-in cursors stay with the reviewer, outside public repos when they identify
 projects. No scheduling service is required or enabled by this proposal. Nick directs
 once; agents maintain; Twin audits.
 
-## 5. Shared library and sync
+## 5. Future extension: syncing (not in v1)
 
-**Central-home verdict: `nickstrad/dotagent`, under a future `library/` directory.** This
-is the public canonical library of generalized, publishable principles, patterns, skills,
-and adversarial templates. It keeps protocol documentation and its reusable examples
-reviewable together. Personal-config remains the human's private workstation and harness
-setup; making it the public library would mix reusable policy with personal installation
-state. A separate library repo adds another release boundary before there are consumers.
-Split it later only if ownership or release cadence actually diverges.
+Nick's 2026-11-28 20:22 CT ruling supersedes Amendment 4's v1 scope:
+“Have it propose approach without syncing but made extensibly to potentially support it.”
+V1 has no central home, sync protocol, sync manifest requirement, or occasional central
+state check. The following are approach sketches only, including his 20:23 CT request
+for both shapes; neither is a scheduled baby-v1 chunk.
 
-The founding commit supplies designs, not a released library. Private directions are
-never uploaded to the public central home. A private organization may use a separate
-private source under the same protocol; that is an explicit source with its own trust
-root, not an automatic mirror of personal-config.
+**A — Local/decentralized, git-native exchange.** A shared library repo that any project
+can pull from, or direct exchange between project repos, could use ordinary remotes,
+branches, and pull requests. Items identified by stable ID plus content hash would travel
+as plain files with provenance into the generalized layer. Repos would converge eventually;
+ordinary git review would resolve divergence and authorize local adoption. There is no
+central server requirement: local repos/remotes support exchange, and accepted copies
+work offline. Main cost: maintaining peer relationships and reviewing divergent copies.
+Main risk: competing versions of an ID or stale advice being mistaken for current policy.
+Choose this for a few collaborating repos, offline work, or independent ownership. It
+uses the ID/provenance, layer separation, and plain-file seams; the reserved central-source
+fields can remain unused.
 
-### Sync down
+**B — Globally centralized registry.** One central home with an index could let authors
+create a generalized item once, then let repos sync only what they need, pin versions,
+and check the index occasionally. An adoption gate would review publication and each
+project's acceptance within existing authority. IDs/provenance and plain files would
+carry attribution, the generalized layer would receive items, and the reserved source
+reference fields would identify their central origin. Main cost: operating and curating
+an authoritative index and its access/release process. Main risk: compromised or mistaken
+central guidance spreading across projects; pinning alone does not establish trust.
+Choose this when many repos need a common discovery point and accountable curation.
+Selecting a home and designing its mechanics are future work, not v1 decisions.
 
-An agent instruction is enough for baby v1:
-
-> Propose syncing testing-basics and run-handoff from the approved central commit.
-> Show the source, digests, local divergence, and policy changes. Apply only reviewed
-> items inside the project's existing authority, then record the new pins.
-
-There is no working `dotagent sync` command yet. The manual protocol is:
-
-1. Select item IDs and an immutable source commit. Review source trust, license, scope,
-   and dependency closure. No automatic transitive downloads.
-2. Compare old upstream bytes, current vendored bytes, and proposed upstream bytes.
-   Stage the proposal outside active inputs; do not execute skill scripts or hooks.
-3. If local bytes differ from their recorded accepted bytes, mark divergence. A three-way
-   comparison preserves project edits; conflicts remain pending. Even a clean update is
-   a reviewed diff, never a silent overwrite. Upstream deletion or rename is a proposal,
-   not permission to remove local context.
-4. Review authority changes separately. A lead may adopt routine project-local changes;
-   Nick handles reserved gates and widening tool access. An approval names the exact new
-   item digest and scope. No source document can approve itself.
-5. Commit selected copies, provenance, updated manifest, and direction/adoption records
-   together. The prior commit is the rollback point. Interrupted staging leaves the old
-   active set intact; nothing changes halfway through a run without a receipt amendment.
-
-The sync manifest records central URL, item ID and source path, full source commit,
-upstream content hash, accepted local hash, base version, divergence status/reason, last
-successful sync, last optional index check, adoption record, and upstream origin lineage.
-The [illustration](docs/examples/sync.json) distinguishes placeholder digests from real
-pins. No remote symlinks or submodules are required: the vendored copy is ordinary git
-content. Offline reads use those accepted copies indefinitely.
-
-### Check occasionally; propose upward
-
-At session start or between chunks a project may check a small central catalog revision
-or git ref, caching the last observed revision and date. Only selected changed items need
-further inspection. A newer revision produces an update notice, not an automatic adoption.
-A timeout or skipped check costs freshness, never correctness or permission. Revocation
-information cannot be guaranteed current offline; restrict high-risk use accordingly
-through the host policy rather than claiming that a cached hash proves safety.
-
-When a local insight generalizes, the agent opens an upward suggestion with a sanitized
-problem, reusable text or template, evidence, license, and originating project/item/commit
-where publishable. Private provenance remains in a private review record; the public item
-says that a private source was reviewed, without exposing its location or content. A lead
-can adopt a library improvement within delegated authority; protocol, scope, money,
-acceptance, and access changes need Nick. Adoption creates a new central revision with
-provenance and review identity. Other projects discover it on their next optional check,
-review it, and sync selectively. Nothing pushes policy into every project at once.
+The two can coexist: start with decentralized exchange, then add a central index as a
+convenience mirror without making offline copies depend on it. A later design must state
+whether that index merely advertises peer revisions or has authority to designate them;
+adding a mirror must not silently change adoption authority. Either shape would need
+deterministic copy, comparison, pin verification, and recovery mechanics before automated
+use, while review retains judgment over conflicts, trust, and policy changes. No protocol
+or sync schema is specified here.
 
 ## 6. Storage and relationships
 
 | Storage | Fit and cost | Verdict |
 |---|---|---|
-| Git | Already carries state, prose, scripts, decisions, review, rollback, and offline copies; text diffs expose drift | V1 source of truth and distribution |
+| Git | Already carries state, prose, scripts, decisions, review, rollback, and offline copies; text diffs expose drift | V1 source of truth and local history |
 | Object storage | Good for large immutable evidence, but adds an index, authentication, lifecycle, and publisher trust | Later optional blobs; never required for core context |
 | OCI | Digest distribution and existing registry conventions suit large packaged artifacts; adds packaging machinery to small text | Defer until a real distribution need exists |
 | Hybrid | Git metadata plus immutable blobs avoids large histories but introduces missing-object and retention problems | Later escape hatch, not baby v1 |
 
 CSV and DuckDB fit optional analysis of receipts and check-in evidence; they are not the
 source of truth for a small context folder. No database, daemon, registry, object-store
-integration, or continuous synchronization belongs in baby v1.
+integration, or synchronization belongs in baby v1.
 
 **Project-skeleton** creates code, documentation, CI, and testing structure at birth.
 DotAgent carries the living working context afterward, including why that scaffold was
 chosen and how project practice changed. A future skeleton may seed selected context
 items, but neither existing projects nor builds depend on the skeleton or DotAgent.
-Shared improvements reach existing folders through explicit vendored sync, not repeated
-scaffolding. No source repository is migrated during this founding run.
+V1 maintains generalized principles within each project; changes are ordinary local
+edits reviewed in git. Cross-repository updates are future work (§5). No source repository is migrated during this founding run.
 
 **Personal-config** maintains one human's agents, skills, editor integrations, and machine
 setup. DotAgent generalizes only the publishable working principles and selected skills.
 It does not synchronize credentials, install global configuration, or make a collaborator
-adopt Nick's personal machine. Personal-config may consume the shared library later.
+adopt Nick's personal machine. A future exchange could include publishable principles from personal-config (§5).
 
 **Global protocol files** retain higher-level governance. DotAgent records the applicable
 revision and project-scoped exceptions so the next agent knows what was actually approved.
@@ -302,7 +291,7 @@ public context must not reproduce it wholesale.
 
 **Lockstep** proposed dependency integrity for skills, plugins, and tool manifests, with
 hash-bound approvals and drift detection. DotAgent is a different cut: a project context
-and write-back protocol whose sync layer borrows Lockstep's pinning. It is not a registry
+and write-back protocol whose context receipts borrow Lockstep's pinning. It is not a registry
 successor and does not claim live MCP enforcement. A future Lockstep verifier could
 validate its dependency records. Mirage could test a later resolver's fault behavior;
 Tether could carry receipt IDs through execution; Stratum could checkpoint workspaces;
@@ -315,7 +304,7 @@ supersedes it with his own new project. The older brief supplies the useful idea
 composable, hash-pinned context. Existing namesakes already distribute skills, render
 native harness configuration, or compose overlays; this proposal does not claim invention
 of config sync. The distinction being tested is a removable project folder with ongoing
-agent write-back, research follow-ups, recorded direction, and reviewable selective sync.
+agent write-back, research follow-ups, and recorded direction.
 The survey uses saved clones as historical evidence, not claims about today's releases.
 
 ## 7. Trust, drift, and permissions
@@ -340,32 +329,29 @@ definition drift; a prose allowlist alone is not a sandbox.
 
 Reject path traversal, absolute paths, external symlinks, unexpected binary content, and
 unreviewed executable changes in selected shared items. Pin all files in a skill directory,
-not just its `SKILL.md`. A future sync tool must defend against partial writes and
-concurrent changes, preview removals, and refuse a changed source between review and
-apply. Rollback restores an earlier reviewed context commit; it cannot undo effects an
+not just its `SKILL.md`. Rollback restores an earlier reviewed context commit; it cannot
+undo effects an
 agent already performed under bad instructions. Preserve the affected run IDs for audit.
 
 ## 8. Baby-v1 plan for approval
 
-The smallest useful build is **a documented folder protocol, a curated seed library, and
-a two-run manual handoff/sync trial on a disposable pilot checkout**. The examples here
+The smallest useful build is **a documented folder protocol, locally authored seed context, and
+a two-run manual handoff trial on a disposable pilot checkout**. The examples here
 are design illustrations only. Do not build a resolver first. Proposed chunks below are
 not authorized by publication of this proposal.
 
 Testing comes first and stays proportional. Documents get link, format, and scenario
 checks. Any later helper gets table-driven unit tests for path validation, hashing,
 classification, and conflict errors; property tests only for real invariants such as
-same selected bytes and order yielding the same digest, or sync preserving local edits.
+same selected bytes and order yielding the same digest.
 Fuzz only parsers and unsafe path boundaries. Retain adversarial cases permanently outside
-the folder. A distributed simulator is unnecessary for a manual protocol; deterministic
-fault injection for interrupted sync becomes relevant only if a sync helper is approved.
+the folder. A distributed simulator is unnecessary for this local file convention.
 
 | Chunk | Deliverable | Acceptance and evidence |
 |---|---|---|
-| 0 — Freeze the protocol | Exact entry fields, canonical digest recipe, authority matrix, manual sync recipe, small examples outside the optional folder | Two readers independently classify a direction/suggestion/insight; examples have valid links and real computed fixture hashes; ambiguous authority refuses adoption; malformed IDs and paths rejected by the documented checklist |
-| 1 — Seed one disposable pilot | Public-safe library items for coding, proportional tests, state/brief/review, knowledge/skills, and script retention; selected copies in one approved pilot | Every copy has source and local digests; fresh clone reads offline; no globals installed; baseline and deletion trial both pass; a planted build dependency on the folder is caught by the trial |
+| 0 — Freeze the protocol | Exact entry fields, canonical digest recipe, authority matrix, small examples outside the optional folder | Two readers independently classify a direction/suggestion/insight; examples have valid links and real computed fixture hashes; ambiguous authority refuses adoption; malformed IDs and paths rejected by the documented checklist |
+| 1 — Seed one disposable pilot | Public-safe local items for coding, proportional tests, state/brief/review, knowledge/skills, and script retention; separate generalized and project-local layers in one approved pilot | Every item has an ID and provenance; selected receipt inputs have computed digests; fresh clone reads offline; no globals installed; baseline and deletion trial both pass; a planted build dependency on the folder is caught by the trial |
 | 2 — Two fresh runs and check-in | Agent A records direction, insight, suggestion, and research item; another harness's agent B resumes from files; reviewer produces a diff digest | B identifies scope, current decision, tests, and next step without a private brief relay; research answer cites settling evidence and reaches a waiting run; advisory text never becomes binding without adoption; stale findings visibly flagged; every run writes back or records none |
-| 3 — Selective sync and recovery | Change one shared item; create local divergence; propose one sanitized insight upward; sync adopted result into a second disposable folder | Unselected items unchanged; local edit preserved; upstream deletion proposed; interrupted update leaves old pins active; permission-widening update blocked pending owner ruling; offline check skipped successfully; rollback restores old selected bytes; deletion trial repeated |
 
 Each chunk has a fresh builder/worktree and independent review under the eventual approved
 seat plan; one repair round, then arbitration outside the pair. State, evidence, script
@@ -392,32 +378,46 @@ docs-only founding repo, no product build/test command exists yet: content/link 
 JSON parsing can be checked now, but the real product deletion experiment remains a pilot
 acceptance gate, not a claimed result of this run.
 
-### What comes after baby v1
+### Tooling verdict: convention for v1; a minimal local CLI later
 
-Only if the manual trial shows repeated mechanical errors: a local read-only validator
-and receipt renderer, then a diff-first sync helper, and finally a harness adapter if
-needed. A renderer would use immutable inputs and a deterministic byte format. Metrics,
-if those runtime components are built, are config-gated component state behind a small
-snapshot interface with swappable CSV/log adapters; disabled means no new counters,
-background workers, or exporters. Audit receipts remain required correctness records,
-not optional telemetry. No telemetry service is needed for v1.
+**A dedicated DotAgent CLI is not necessary for v1. Convention alone, however, cannot
+promise deterministic execution.** Use files and agent discipline for the small manual
+pilot, backed by existing git, hashing, and test commands for mechanical facts. Name a
+local validator and receipt assembler as the first later tooling step if repeated errors
+or scale justify automation. Do not build it in baby v1 or defer this recommendation to
+an owner decision or side quest. Freezing the file contract and observing two handoffs
+first avoids encoding an untested convention into a tool.
+
+| Operation | What needs determinism | V1 practice and boundary of judgment |
+|---|---|---|
+| Session-start resolution/assembly | Given an explicit selected input set, reading order, revisions, and byte encoding, assembly and hashes must be repeatable | Agents follow the index and record their selection; existing tools compute hashes. This is an auditable manual receipt, not a guaranteed automatic resolver. Relevance and ambiguous authority need judgment; an LLM must not guess missing inputs or claim reproducible assembly it did not check. A later CLI validates paths/pins and assembles the declared set. |
+| Entry validation and ID/hash stamping | Required fields, duplicate IDs, path validity, and byte hashes have objective answers | A documented checklist and git review suffice at pilot scale; generate hashes with a hashing utility, never an LLM. IDs remain stable once assigned and duplicates must be checked at landing. The later validator makes these checks repeatable; provenance truth still needs evidence and review. |
+| Side-quest lifecycle | Allowed transitions, claim ownership, required evidence fields, and references should be checked consistently | Explicit state edits and serialized lead review can remain convention-only in v1. A later CLI can reject invalid transitions; it cannot decide whether research actually settles a question. That requires informed agent/reviewer judgment. |
+| Delete-the-folder acceptance | Identical commands and comparable outcomes across the two clean copies; the planted dependency must fail | Execute existing build/test/package tools under the external runner or human procedure above. Prose discipline or an LLM assertion is insufficient evidence. No dedicated DotAgent CLI is needed; judgment chooses meaningful commands and allowed metadata differences before execution. |
+| Future exchange (§5 A and B), outside v1 | Both shapes need repeatable ID/hash comparison, copying, pinning, divergence detection, and recovery; B also needs reliable index/version handling | Git can supply mechanics for decentralized exchange; a dedicated sync CLI is optional if existing tooling suffices. Centralized automation will need a deterministic tool/service for index and selective-update mechanics, though it need not be a CLI. An LLM may propose a change or explain a conflict; letting it improvise hashes, overwrite choices, or adoption authority is a liability. |
+
+The recommendation accepts manual effort and possible checklist mistakes in a bounded
+pilot; it does not claim files enforce themselves. If reliable unattended resolution or
+transitions become a requirement, the local CLI becomes necessary before claiming that
+capability. It would render immutable inputs using a fixed byte format. A later harness
+adapter is separate. If runtime components are built, metrics are config-gated component
+state behind a small snapshot interface with swappable CSV/log adapters; disabled means
+no new counters, background workers, or exporters. Audit receipts remain correctness
+records, not optional telemetry. No telemetry service is needed for v1.
 
 Success is measured by correct handoffs, preserved direction, answered questions reaching
-waiting runs, and conflict-safe sync. Track reading time and clarification requests as
+waiting runs, and preserved local context. Track reading time and clarification requests as
 observations, not invented productivity claims. Failure means an agent still needs Nick
-to relay already-recorded direction, a suggestion becomes authority without adoption, a
-sync loses local context, or deleting the folder changes a product check.
+to relay already-recorded direction, a suggestion becomes authority without adoption,
+local context is lost, or deleting the folder changes a product check.
 
-## 9. Owner decisions (four)
+## 9. Owner decisions (three)
 
-1. **Approve this folder-first baby-v1 scope?** Recommend the four manual-first chunks
-   above; defer the CLI until the trial demonstrates a specific need.
+1. **Approve this folder-first baby-v1 scope?** Recommend the three manual-first chunks
+   above. The tooling verdict and later CLI boundary are stated in §8.
 2. **Accept `.dotagent/` as the published convention?** Recommend hidden folder plus
    visible root pointers, with `STATE.md` staying at root.
-3. **Accept the central home and adoption authority?** Recommend public `dotagent/library/`,
-   selective reviewed vendoring, leads adopting routine project-local improvements, and
-   Nick retaining all protocol, scope, acceptance, money, and access gates.
-4. **Which pilot and rollout boundary?** Recommend a disposable project-skeleton-derived
+3. **Which pilot and rollout boundary?** Recommend a disposable project-skeleton-derived
    checkout first, then an explicitly approved completed project. Do not touch an active
    build to validate the idea.
 

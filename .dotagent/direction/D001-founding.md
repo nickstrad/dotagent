@@ -20,8 +20,8 @@ investigation for the purpose of this new project only.
 Publish a new public proposal repository. Synthesize the source evidence with Astra and
 Sol help; build no tool and modify no surveyed repository. The proposal must preserve
 complete repository independence from the context folder, agent write-back, research
-follow-ups, recorded direction, and selective central sync. Publication of the proposal
+follow-ups, and recorded direction. The original sync scope is superseded by D002. Publication of the proposal
 is authorized; building the proposed baby v1 is not. Other projects' protocols are unchanged.
 
-The folder format and central-home choice in the proposal are recommendations awaiting
-approval, not new standing rules for all repositories.
+The folder format in the proposal is a recommendation awaiting
+approval, not a new standing rule for all repositories.

@@ -62,5 +62,7 @@
       "run outputs"
     ],
     "drift_action": "stop affected run; review and re-pin"
-  }
+  },
+  "central_source_ref": null,
+  "central_source_version": null
 }

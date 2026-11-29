@@ -135,7 +135,7 @@ rulings. This is a concrete reason to give recorded direction scope, authority, 
 supersession links. A recent sentence in a research note is not automatically the rule.
 
 `INFLUENCES.md` identifies borrowed principles and where they do not fit. It explicitly
-examines the limits of importing another project's simulator. DotAgent sync should move
+examines the limits of importing another project's simulator. Any future DotAgent exchange should move
 working principles selectively; it should not assume a successful implementation or
 harness is portable without project-specific validation.
 
@@ -178,7 +178,7 @@ the instruction-file symlink. The optional remote-creation route is private. Thi
 run explicitly requires public visibility and therefore does not use that route.
 Instantiation is a birth-time copy. It supplies no general answer for how a year-old
 project adopts one revised testing principle while preserving local edits: that is the
-proposed sync protocol's job.
+future extension's concern, outside v1.
 
 The testing toolkit in the skeleton includes deterministic replay, seed plumbing,
 shrinking, property examples, oracle self-tests, and fuzz templates. The shared context
@@ -226,7 +226,7 @@ show how reusable methods coexist with per-project instances.
 `claude/statusline.md` documents local harness customization. `rex/docs/06-agents.md`
 describes skill and hook installation, preview, status, and harness-specific approval;
 `rex/docs/03-scripting.md` and `vm/tool_tips.md` are local operating guidance. That mixture
-is why the public shared library should not be personal-config itself. Reusable policy
+would argue against making personal-config itself a future public shared library. Reusable policy
 can be curated out; machine installation state and private configuration stay there.
 No credentials were needed for this survey.
 

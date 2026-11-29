@@ -8,7 +8,7 @@ in [PROPOSAL.md](PROPOSAL.md); evidence in [docs/survey.md](docs/survey.md).
 
 ## Status
 
-Founding proposal published publicly on main; awaiting Nick’s four decisions in proposal
+Founding proposal published publicly on main; awaiting Nick’s three remaining decisions in proposal
 §9. No tool implementation is authorized or in progress.
 
 ## Done
@@ -22,7 +22,7 @@ Founding proposal published publicly on main; awaiting Nick’s four decisions i
 - `afbf77f` — public-facing foundation, MIT license, root rules and state.
 
 - Reused earlier Sol projects/templates reading records and checked source evidence.
-- Reconciled the four amendments into a folder, write-back, research, and sync design.
+- Founding sync scope has been superseded by the decision below.
 - Confirmed the existing empty `nickstrad/dotagent` remote is public; reused its checkout.
 - Added provisional self-context and example manifests; they are illustrations, not a
   released format. No source repository was changed or migrated.
@@ -32,28 +32,38 @@ Founding proposal published publicly on main; awaiting Nick’s four decisions i
   Full founding diff screened for prohibited public details. Product pilot tests remain
   unexecuted by design. No tags created.
 
+## Amendment decision
+
+Nick, 2026-11-28 20:22 CT: “Have it propose approach without syncing but made
+extensibly to potentially support it.” This supersedes Amendment 4's v1 scope.
+His 20:23 CT follow-up requests both future sync shapes and an explicit tooling verdict.
+
+V1 excludes a central home, sync protocol/manifest, central checks, and the sync pilot
+chunk. PROPOSAL.md §5 holds the sole future approach sketch; §3 names four extension
+seams. O003 is superseded and Q003 withdrawn. Three local pilot chunks remain.
+Astra's verdict (§8): no dedicated CLI in v1; use existing deterministic tools for hashes
+and acceptance evidence, with a local validator/receipt assembler as a named later step.
+This is a technical recommendation, not another owner question.
+
 ## In progress
 
-None. No background worker remains and there is nothing to relaunch. The founding run
-used Astra with Sol help only, by explicit owner instruction; this scoped reviewer-seat
-exception does not change the protocol for subsequent builds or other projects.
+Documentation amendment prepared in an isolated worktree; review and publication pending.
+No implementation or research dispatch is authorized. No product trial has run.
 
 ## Next steps
 
 1. Nick answers proposal §9; record each answer once in `.dotagent/direction/`.
 2. The lead closes the corresponding owner-decision entries and updates the index.
-3. After approval, prepare the first fresh pilot chunk. Four research items are ready;
+3. After approval, prepare the first fresh pilot chunk. Three research items remain open; Q003 is withdrawn;
    neither research dispatch nor implementation is implied by publication.
 
 ## Owner decisions and blockers
 
 Owner: Nick. Defaults are recommendations, not assumed approvals.
 
-1. Approve manual-first baby v1? Recommended: approve the four proposed chunks.
+1. Approve manual-first baby v1? Recommended: approve the three proposed chunks.
 2. Accept `.dotagent/` with root `STATE.md`? Recommended: yes.
-3. Accept public `library/` central home and scoped adoption? Recommended: yes, reserved
-   gates stay with Nick.
-4. Choose pilot/rollout boundary? Recommended: disposable skeleton-derived checkout first.
+3. Choose pilot/rollout boundary? Recommended: disposable skeleton-derived checkout first.
 
 Researchable unknowns live in `.dotagent/side-quests/`, not on this decision list.
 Publication is complete. Implementation is gated on Nick’s approval.

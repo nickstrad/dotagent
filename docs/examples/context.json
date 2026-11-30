@@ -3,7 +3,7 @@
   "format": "dotagent-context-draft-1",
   "project": "example-project",
   "entrypoints": [
-    "STATE.md",
+    ".dotagent/STATE.md",
     "AGENTS.md",
     ".dotagent/INDEX.md"
   ],

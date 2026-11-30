@@ -1,7 +1,7 @@
 # DotAgent v1 proposal
 
 Prepared 2026-11-29 from Nick's directive; amended for his 2026-11-28 20:22–20:23 CT
-rulings and 2026-11-29 00:12 CT saved-work-code direction.
+rulings, 2026-11-29 00:12 CT saved-work-code direction, and the 2026-11-29 state-location ruling.
 **Recommendation, pending approval:** make `.dotagent/` the living, agent-maintained
 context folder of a project. Start with a file convention and a manual workflow that
 works in any harness. Prove handoff and curation before building a dedicated CLI. Syncing is outside v1.
@@ -16,8 +16,8 @@ This applies to DotAgent's own future tool repository too: its protocol specific
 test fixtures, and implementation would live outside its own context folder.
 
 Choose hidden `.dotagent/` over top-level `dotagent/`: it groups development context with
-other repository metadata and avoids implying a product package. A visible link in root
-`AGENTS.md` and `STATE.md` makes it discoverable. Root links into the folder are optional guidance: ordinary documentation checks must
+other repository metadata and avoids implying a product package. Root agent files (`AGENTS.md` and `CLAUDE.md`) point into the folder,
+with `.dotagent/STATE.md` as the first read; the folder holds the state. Root links into the folder are optional guidance: ordinary documentation checks must
 tolerate their absence, not require the folder to satisfy a link gate. Hidden does not mean private. Everything
 committed in a public repository, including this folder, is public.
 
@@ -34,6 +34,9 @@ A prototype that renders a huge prompt would miss the point. The first success i
 fresh agent finds the current direction and relevant evidence, does a bounded task, and
 leaves context that another platform's agent can use without Nick relaying the work.
 
+Nick’s pre-existing convention placed `STATE.md` at a project’s root. For repos that
+adopt DotAgent, D004 supersedes that placement: state lives inside `.dotagent/`.
+
 ## 2. Evidence and concrete context inventory
 
 The [survey](docs/survey.md) records sources, file paths, limits, and Sol contributions.
@@ -41,8 +44,8 @@ These are observed patterns; the proposed organization in the right column is ne
 
 | Context | Where it exists in the surveyed work | DotAgent treatment |
 |---|---|---|
-| Goal and approved scope | Root `STATE.md`, `PLAN.md`, `docs/project-source.md`; walfleet `OUTLINE.md` | Root documents remain authoritative; index points to relevant sections and approved revision |
-| Current work and restart | `STATE.md`, chunk notes, orchestration run records | Root state stays short; per-run receipt and follow-ups go in the folder; operational logs remain outside public context |
+| Goal and approved scope | Root `STATE.md`, `PLAN.md`, `docs/project-source.md`; walfleet `OUTLINE.md` | Scope documents remain authoritative; agent state lives in `.dotagent/STATE.md`; index points to relevant sections and approved revision |
+| Current work and restart | `STATE.md`, chunk notes, orchestration run records | `.dotagent/STATE.md` stays short; per-run receipt and follow-ups go in the folder; operational logs remain outside public context |
 | Coding and dependency standards | Skeleton `docs/conventions.md`, `AGENTS.md`, ADR template; project plan rules | Generalized principles maintained locally by item; project exceptions explicit and attributed |
 | Test approach | Object-store `PLAN.md` §2; gateway plan, gate canaries; skeleton testing toolkit | Principle plus project test-map pointers; executable tests and their fixtures remain outside |
 | Decisions and supersession | Mansio `docs/adr/`; object-store plan rulings; gateway state and influence resolutions | Binding direction has scope, authority, effective date, and supersedes links; ADRs stay where readers expect |
@@ -72,8 +75,8 @@ Proposed paths, all relative to a repository root:
 
 | Path | Contents and ownership |
 |---|---|
-| `STATE.md` | Goal, status, landed SHAs, active work, next steps, owner gates, restart instructions; lead maintains |
-| `AGENTS.md` and `CLAUDE.md` symlink | Minimal repository contract and optional folder entry point; works when folder absent |
+| `.dotagent/STATE.md` | Goal, status, landed SHAs, active work, next steps, owner gates, restart instructions; lead maintains |
+| `AGENTS.md` and `CLAUDE.md` symlink | Minimal repository contract; points first to `.dotagent/STATE.md`; works when folder absent |
 | `.dotagent/INDEX.md` | Read first after state; active direction, task routes, new findings, queues, stale entries |
 | `.dotagent/context.json` | Optional selected items, ordered layers, and external-root pointers |
 | `.dotagent/shared/<item>/` | Locally maintained generalized principles or skills, separate from project-local entries; no global symlinks |
@@ -118,7 +121,8 @@ These are extension points, not a sync manifest or a promise to implement syncin
 
 ### Reading and composition
 
-At session start, read root state and the repository contract, then the index and all
+At session start, follow the root agent file to `.dotagent/STATE.md`, compare it with git,
+then read the repository contract, index, and all
 active direction applicable to the task. Follow the task routes to the selected standards,
 knowledge, skills, plan sections, and brief. A full corpus dump is not required. The
 receipt distinguishes mandatory items read from optional pointers not opened.
@@ -294,7 +298,8 @@ A research answer still needs adoption before it becomes direction.
 
 ### Twin's check-in
 
-Twin or another reviewer reads `INDEX.md`, then git log/diff for `.dotagent/` and `STATE.md`
+Twin or another reviewer reads `.dotagent/STATE.md` and `.dotagent/INDEX.md`,
+then git log/diff for `.dotagent/` (including its state file)
 since the last checked commit. The digest reports: new direction and its scope; insights
 added or invalidated; side quests answered and still waiting; owner decisions with IDs;
 suggestions worth adopting; saved-code additions/extensions/graduations and unused, broken,
@@ -435,7 +440,7 @@ the folder. A distributed simulator is unnecessary for this local file conventio
 | Chunk | Deliverable | Acceptance and evidence |
 |---|---|---|
 | 0 — Freeze the protocol | Exact entry fields, canonical digest recipe, authority matrix, small examples outside the optional folder | Two readers independently classify a direction/suggestion/insight; examples have valid links and real computed fixture hashes; ambiguous authority refuses adoption; malformed IDs and paths rejected by the documented checklist |
-| 1 — Seed one disposable pilot | Public-safe local items for coding, proportional tests, state/brief/review, knowledge/skills, and script retention; separate generalized and project-local layers in one approved pilot | Every item has an ID and provenance; selected receipt inputs have computed digests; fresh clone reads offline; no globals installed; baseline and deletion trial both pass; a planted build dependency on the folder is caught by the trial |
+| 1 — Seed one disposable pilot | Seed `.dotagent/STATE.md` inside the folder and root agent-file pointers to it; public-safe local items for coding, proportional tests, brief/review, knowledge/skills, and script retention; separate generalized and project-local layers in one approved pilot | Every item has an ID and provenance; selected receipt inputs have computed digests; fresh clone reads offline; no globals installed; baseline and deletion trial both pass; a planted build dependency on the folder is caught by the trial |
 | 2 — Two fresh runs and check-in | Agent A records direction, insight, suggestion, and research item; another harness's agent B resumes from files; reviewer produces a diff digest | B identifies scope, current decision, tests, and next step without a private brief relay; research answer cites settling evidence and reaches a waiting run; advisory text never becomes binding without adoption; stale findings visibly flagged; every run writes back or records none; A saves a useful script and its result, B finds it through the index and extends the same ID with dated attribution and fresh evidence |
 
 The saved-code proof also exercises graduation: if the pilot makes that helper a normal
@@ -500,12 +505,13 @@ observations, not invented productivity claims. Failure means an agent still nee
 to relay already-recorded direction, a suggestion becomes authority without adoption,
 local context is lost, or deleting the folder changes a product check.
 
-## 9. Owner decisions (three)
+## 9. Owner decisions (two open; folder convention settled)
 
 1. **Approve this folder-first baby-v1 scope?** Recommend the three manual-first chunks
    above. The tooling verdict and later CLI boundary are stated in §8.
-2. **Accept `.dotagent/` as the published convention?** Recommend hidden folder plus
-   visible root pointers, with `STATE.md` staying at root.
+2. **Folder convention — SETTLED, 2026-11-29 (O002 / D004).** Use `.dotagent/`
+   inside each adopting repo, with `STATE.md` inside that folder and visible root
+   agent-file pointers to it.
 3. **Which pilot and rollout boundary?** Recommend a disposable project-skeleton-derived
    checkout first, then an explicitly approved completed project. Do not touch an active
    build to validate the idea.

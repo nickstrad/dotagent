@@ -4,13 +4,25 @@
 
 Found a public repository for a new, folder-first agent-context proposal grounded in
 recent projects. Specification: Nick's November 28 directive and amendments, expressed
-in [PROPOSAL.md](PROPOSAL.md); evidence in [docs/survey.md](docs/survey.md).
+in [PROPOSAL.md](../PROPOSAL.md); evidence in [docs/survey.md](../docs/survey.md).
 
 ## Status
 
-Saved-code aspect complete; independent Sonnet review PASS.
-Awaiting Nick’s three remaining decisions in proposal
+State-location ruling applied: D004 recorded, O002 settled, state moved into this folder.
+Awaiting Nick’s two remaining decisions in proposal
 §9. No tool implementation is authorized or in progress.
+
+## Ruling checkpoint — 2026-11-30
+
+- Applied Nick’s 2026-11-29 ruling in D004; O002 settled. O001 and O004 are
+  unchanged and open; O003 is unchanged and superseded.
+- Moved state into `.dotagent/`, aligned design and entry points, and preserved
+  survey facts about other repos. No implementation or pilot ran.
+- Validation: W001 check-docs.sh PASS: 44 local inline links, one JSON file,
+  one internal symlink, whitespace clean. Full diff inspected for public hygiene.
+- No new reusable code or additional durable findings arose; reused W001 unchanged.
+- This checkpoint lands with the ruling commit; the completion marker records its
+  exact pushed SHA and publication verification.
 
 ## Done
 
@@ -75,7 +87,7 @@ required dependencies into the repository. No new owner decision is introduced.
 
 ## In progress
 
-None. Saved-code review is complete; no worker remains or needs relaunching.
+None. State-location ruling pass is complete; no worker remains or needs relaunching.
 No product trial has run. No product implementation is authorized.
 
 ## Next steps
@@ -93,16 +105,18 @@ No product trial has run. No product implementation is authorized.
 Owner: Nick. Defaults are recommendations, not assumed approvals.
 
 1. Approve manual-first baby v1? Recommended: approve the three proposed chunks.
-2. Accept `.dotagent/` with root `STATE.md`? Recommended: yes.
-3. Choose pilot/rollout boundary? Recommended: disposable skeleton-derived checkout first.
+2. Choose pilot/rollout boundary? Recommended: disposable skeleton-derived checkout first.
+
+O002 is SETTLED by D004 (2026-11-29): `.dotagent/` inside each adopting repo, with
+`STATE.md` inside the folder. O003 remains superseded.
 
 Researchable unknowns live in `.dotagent/side-quests/`, not on this decision list.
 Publication is complete. Implementation is gated on Nick’s approval.
 
 ## Resume
 
-Checkout: `nickstrad/dotagent`, branch `main`. Read this file, compare `git status` and
-`git log`, then read the proposal and optional context index. Git wins if state disagrees.
+Checkout: `nickstrad/dotagent`, branch `main`. Read `.dotagent/STATE.md` first, compare `git status` and
+`git log`, then read `PROPOSAL.md` and `.dotagent/INDEX.md`. Git wins if state disagrees.
 Compare local HEAD with remote main before any new work. Do not relaunch a
 builder: no implementation phase has been approved. Founding run evidence and the final
 done marker are maintained by its coordinator outside this public tree.

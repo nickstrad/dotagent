@@ -212,7 +212,8 @@ and Sol only; no other reviewer seat is introduced.
 
 The global `STATE.md` contract is particularly useful: short current state, goal/spec,
 landed commits, active work, ordered next steps, named decisions, and concrete restart
-information; git wins on disagreement. The new proposal keeps that root entry point.
+information; git wins on disagreement. DotAgent keeps that state contract inside
+`.dotagent/STATE.md`, with root agent files pointing to it under Nick’s D004 ruling.
 It does not copy global protocol text into the public library or treat publication of a
 proposal as approval to change the protocol.
 

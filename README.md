@@ -5,13 +5,13 @@ A growing folder of project context that coding agents maintain together.
 Fresh agents start without the decisions that shaped yesterday's work.<br>
 Plans, conventions, findings, and useful scripts are scattered across files and conversations.<br>
 People end up repeating direction and rebuilding each agent's reading list.<br>
-DotAgent gives that context a home in `.dotagent/`, versioned with the project.<br>
+DotAgent gives that context and agent state a home in `.dotagent/`, versioned with the project.<br>
 The repository must build, test, and run exactly as well after that folder is deleted.
 
 **Status: proposal awaiting Nick's decisions. No tool has been built.**
 
 Read the [v1 proposal](PROPOSAL.md), its [source survey](docs/survey.md), and the
-[current state](STATE.md). The [example manifest](docs/examples/context.json) illustrates a
+[current state](.dotagent/STATE.md). The [example manifest](docs/examples/context.json) illustrates a
 possible format; it is not an executable configuration or a released schema.
 
 V1 proposes plain Markdown, a small index, recorded direction, attributed insights and

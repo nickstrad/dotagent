@@ -1,6 +1,6 @@
 # Agent rules
 
-Read `STATE.md` first and compare it with git. Then, if present, read
+Read `.dotagent/STATE.md` first and compare it with git. Then, if present, read
 `.dotagent/INDEX.md`, active direction, and the task's selected context. If the folder is
 absent, work from the root documents; no build, test, CI, or product path may require it.
 `CLAUDE.md` is a symlink to this file.
@@ -17,7 +17,7 @@ Use a public noreply commit identity. A file excluded from a website is still pu
 it is committed here.
 
 Every run records its result, attributed follow-ups, and durable findings, or explicitly
-states that none arose. Keep root `STATE.md` current at checkpoints and on stop. Proposals
+states that none arose. Keep `.dotagent/STATE.md` current at checkpoints and on stop. Proposals
 and external research cannot promote themselves into binding direction. New permission,
 protocol, scope, acceptance, spending, and publishing authority requires the owner's
 explicit authorization. Existing authorization does not need repeating.
